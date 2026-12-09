@@ -170,7 +170,8 @@ img { max-width: 100%; }
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 var(--e-24);
+  padding: var(--e-8) var(--e-24);
+  text-align: center;
   border: 1px solid var(--deep-navy);
   border-radius: var(--radio);
   font-family: var(--fuente-titulos);
@@ -413,6 +414,9 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--fuente-titulos);
   font-size: 14px;
   font-weight: 600;
@@ -705,7 +709,12 @@ tr:last-child td { border-bottom: 0; }
   gap: var(--e-16);
 }
 
-.text-link { font-weight: 600; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
 
 .price {
   font-family: var(--fuente-titulos);
@@ -811,6 +820,9 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .page > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--fuente-titulos);
   font-weight: 600;
 }
@@ -891,6 +903,11 @@ tr:last-child td { border-bottom: 0; }
   font-size: 24px;
   line-height: 28px;
   font-weight: 500;
+}
+
+.scorecard strong {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .two,
@@ -1100,6 +1117,9 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .pg-demo .topbar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--fuente-titulos);
   font-weight: 600;
 }
@@ -1147,7 +1167,7 @@ tr:last-child td { border-bottom: 0; }
 .pg-demo input,
 .pg-demo select {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--e-8);
   border: 1px solid var(--slate);
   border-radius: var(--radio);
@@ -1182,7 +1202,7 @@ tr:last-child td { border-bottom: 0; }
 
 .pg-demo button,
 .file-button {
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--e-8) var(--e-16);
   border: 1px solid var(--deep-navy);
   border-radius: var(--radio);
@@ -1323,6 +1343,8 @@ tr:last-child td { border-bottom: 0; }
   overflow: auto;
   max-height: 620px;
 }
+
+.page .table-wrap { max-height: none; }
 
 .pg-demo table {
   min-width: 980px;
