@@ -46,6 +46,7 @@
         <label>Filtro de acción<select id="actionFilter"><option value="all">Todas</option><option value="Comprar">Comprar</option><option value="Vigilar">Vigilar</option><option value="OK">OK</option><option value="Exceso">Exceso</option></select></label>
       </div>
       <div class="panel actions">
+        <p id="demoStatus" class="subtitle" role="status"></p>
         <label class="file-button secondary" for="csvInput">Subir CSV</label>
         <input id="csvInput" type="file" accept=".csv,text/csv">
         <button id="analyzeBtn">Analizar</button>
@@ -113,10 +114,10 @@ ALI-002;Atún lata 170g;Alimentos;640;6.6;11.5;400;10;0.2;100`;
     function detectSeparator(text) { const first = text.split(/\r?\n/)[0] || ''; return first.includes(';') ? ';' : ','; }
     function parseCsv(text) { const sep = detectSeparator(text); const lines = text.trim().split(/\r?\n/).filter(Boolean); const headers = splitCsvLine(lines.shift(), sep).map(h => h.trim()); return lines.map(line => { const values = splitCsvLine(line, sep); return headers.reduce((row, header, index) => { row[header] = values[index] ?? ''; return row; }, {}); }); }
     function toNumber(value) { const parsed = Number(String(value ?? '').replace(',', '.')); return Number.isFinite(parsed) ? parsed : 0; }
-    function analyze() {
+    function analyze(opts = {}) {
       const periodInput = document.getElementById('periodDays');
       const periodDays = Math.min(365, Math.max(7, toNumber(periodInput.value)));
-      periodInput.value = periodDays;
+      if (opts.syncInput !== false) periodInput.value = periodDays;
       const serviceFactor = toNumber(document.getElementById('serviceLevel').value);
       const abcA = toNumber(document.getElementById('abcA').value) / 100;
       const abcB = toNumber(document.getElementById('abcB').value) / 100;
@@ -131,7 +132,16 @@ ALI-002;Atún lata 170g;Alimentos;640;6.6;11.5;400;10;0.2;100`;
       let cumulative = 0;
       analyzedRows = base.map(row => { cumulative += row.salesValue / totalSalesValue; const abc = cumulative <= abcA ? 'A' : cumulative <= abcB ? 'B' : 'C'; let action = 'OK'; if (row.suggestedBuy > 0) action = row.coverageDays < row.lead ? 'Comprar' : 'Vigilar'; if (row.suggestedBuy === 0 && row.excessValue > 0) action = 'Exceso'; return { ...row, abc, action }; });
       render();
+      if (opts.announce) announce();
     }
+    function announce() {
+      const status = document.getElementById('demoStatus');
+      const text = `Recalculado: ${analyzedRows.length} SKUs, compra sugerida ${document.getElementById('kpiBuy').textContent}.`;
+      status.textContent = '';
+      requestAnimationFrame(() => { status.textContent = text; });
+    }
+    let recalcTimer;
+    function schedule(syncInput) { clearTimeout(recalcTimer); recalcTimer = setTimeout(() => analyze({ syncInput, announce: true }), 250); }
     function pillClass(action) { return { Comprar: 'estado-critico', Vigilar: 'estado-vigilar', OK: 'estado-sano', Exceso: 'estado-exceso' }[action] || 'estado-sano'; }
     function escapeHtml(value) { return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[char])); }
     function setCount(id, action) { document.getElementById(id).textContent = analyzedRows.filter(row => row.action === action).length; }
@@ -156,10 +166,11 @@ ALI-002;Atún lata 170g;Alimentos;640;6.6;11.5;400;10;0.2;100`;
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'recomendaciones_inventario.csv'; link.click(); URL.revokeObjectURL(link.href);
     }
-    document.getElementById('analyzeBtn').addEventListener('click', analyze);
+    document.getElementById('analyzeBtn').addEventListener('click', () => { clearTimeout(recalcTimer); analyze({ announce: true }); });
     document.getElementById('exportBtn').addEventListener('click', exportCsv);
-    document.getElementById('actionFilter').addEventListener('change', render);
-    document.getElementById('csvInput').addEventListener('change', event => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { rawRows = parseCsv(String(reader.result)); document.getElementById('sourceLabel').textContent = file.name; analyze(); }; reader.readAsText(file); });
+    ['periodDays', 'abcA', 'abcB'].forEach(id => { const field = document.getElementById(id); field.addEventListener('input', () => schedule(false)); field.addEventListener('change', () => schedule(true)); });
+    ['serviceLevel', 'actionFilter'].forEach(id => document.getElementById(id).addEventListener('change', () => schedule(true)));
+    document.getElementById('csvInput').addEventListener('change', event => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { rawRows = parseCsv(String(reader.result)); document.getElementById('sourceLabel').textContent = file.name; clearTimeout(recalcTimer); analyze({ announce: true }); }; reader.readAsText(file); });
     rawRows = parseCsv(sampleCsv); document.getElementById('sourceLabel').textContent = 'Datos de ejemplo cargados'; analyze();
   </script>
 </body>

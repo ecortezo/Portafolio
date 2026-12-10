@@ -707,8 +707,55 @@ tr:last-child td { border-bottom: 0; }
   border-radius: var(--radio);
 }
 
-/* B-N3: la tarjeta de caso marca el foco de su enlace */
-.case-card:has(a:focus-visible) {
+/* B-N2: tarjeta de caso clicable entera; el enlace del h3 se estira con ::after */
+.case-card { position: relative; }
+
+.case-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--cyan-tecnico);
+  border-radius: var(--radio) var(--radio) 0 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-estado) var(--curva);
+}
+
+.case-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio);
+}
+
+.case-card .case-links a {
+  position: relative;
+  z-index: 1;
+}
+
+.case-card .case-links a:first-child::after {
+  content: "→";
+  content: "→" / "";
+  margin-left: var(--e-8);
+  transition: transform var(--t-estado) var(--curva);
+}
+
+.case-card:is(:hover, :has(h3 a:focus-visible))::before { transform: scaleX(1); }
+
+.case-card:is(:hover, :has(h3 a:focus-visible)) .case-links a:first-child::after { transform: translateX(4px); }
+
+/* B-N3 ajustado: con el enlace estirado, el foco lo marca solo la tarjeta */
+.case-card h3 a:focus-visible { outline: none; }
+
+.case-card:has(h3 a:focus-visible) {
   outline: 2px solid var(--deep-navy);
   outline-offset: 2px;
 }
@@ -1273,6 +1320,9 @@ tr:last-child td { border-bottom: 0; }
   justify-content: flex-end;
 }
 
+/* B-N5: resumen del recálculo, a la izquierda de los botones */
+.actions [role="status"] { margin: 0 auto 0 0; }
+
 .pg-demo button,
 .file-button {
   transition: background-color var(--t-estado) var(--curva), box-shadow var(--t-estado) var(--curva), transform var(--t-estado) var(--curva);
@@ -1736,6 +1786,52 @@ th.num {
   }
 
   .page td:last-child { margin-top: var(--e-8); }
+
+  /* Etapa 2: rótulo de columna sobre cada celda apilada (data-label = texto del encabezado) */
+  .page td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: var(--e-4);
+    color: var(--slate);
+    font-family: var(--fuente-titulos);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* B-I1: foto en miniatura junto a la base, después de la bajada (maqueta sobria) */
+  .pg-home .hero { grid-template-columns: 1fr; }
+
+  .pg-home .hero-main,
+  .pg-home .hero-side { display: contents; }
+
+  .pg-home .hero-main > div:first-child { order: 1; }
+
+  .pg-home .hero-side > .portrait-card {
+    order: 2;
+    margin-top: var(--e-8);
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .pg-home .hero-footer {
+    order: 3;
+    margin-top: var(--e-32);
+  }
+
+  .pg-home .hero-side > :not(.portrait-card) { order: 4; }
+
+  .pg-home .portrait-card img {
+    width: 112px;
+    height: 112px;
+    aspect-ratio: 1;
+    object-position: 50% 20%;
+  }
+
+  .pg-home .portrait-caption { padding: var(--e-16); }
 }
 
 @media (max-width: 639px) {
