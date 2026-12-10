@@ -982,10 +982,10 @@ tr:last-child td { border-bottom: 0; }
   letter-spacing: 0;
 }
 
-/* Banda de KPI: bajo 640, columna mínima de 200 px (Complementario a 24 px mide 193); 2 columnas desde 640 y 4 desde 1024 */
+/* Banda de KPI: 2 columnas y 4 desde 1280 (a 1024 la celda de 212 px partía "94 → 61 días", 247 px, y "Bs. 680.000", 232) */
 .scorecard {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e-24) var(--gutter);
   align-items: start;
 }
@@ -1024,6 +1024,82 @@ tr:last-child td { border-bottom: 0; }
   hyphens: auto;
   overflow-wrap: break-word;
 }
+
+/* A5: lista "qué cambió" (cambios sin cifra), texto sobre el plano o el fondo; rótulo SemiBold Deep Navy y texto Regular Slate */
+.lista-titulo {
+  margin-top: var(--e-32);
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lista-cambios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  gap: var(--e-24) var(--gutter);
+  margin: var(--e-16) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page > section > h2 + .lista-cambios { margin-top: 0; }
+
+.lista-cambios li {
+  padding-top: var(--e-16);
+  border-top: 2px solid var(--deep-navy);
+}
+
+.lista-cambios strong {
+  display: block;
+  font-family: var(--fuente-texto);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.lista-cambios span {
+  display: block;
+  margin-top: var(--e-4);
+  color: var(--slate);
+}
+
+/* B-N6: navegación entre casos al pie de cada caso */
+.page > nav.casos-nav {
+  margin: var(--e-64) 0 0;
+  padding-top: var(--e-24);
+  border-top: 1px solid var(--auxiliar);
+}
+
+.page > nav.casos-nav a {
+  display: grid;
+  gap: var(--e-4);
+  align-content: center;
+  text-decoration: none;
+}
+
+.casos-nav a:last-child { text-align: right; }
+
+.casos-nav .etiqueta {
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.casos-nav a span:last-child {
+  font-size: 18px;
+  line-height: 24px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness var(--t-estado) var(--curva);
+}
+
+.casos-nav a:hover span:last-child { text-decoration-thickness: 2px; }
 
 .two,
 .comparison {
@@ -1632,8 +1708,6 @@ th.num {
     z-index: 10;
   }
 
-  .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
   /* A6: KPI de caso 40/48 Bold */
   .scorecard strong {
     font-size: 40px;
@@ -1657,22 +1731,10 @@ th.num {
   .page .hero > div:first-child { grid-column: 1 / span 5; }
 }
 
-@media (min-width: 1024px) {
-  .scorecard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
 @media (min-width: 1280px) {
   :root { --margen-pagina: 96px; }
-}
 
-/* Excepción hasta la etapa 3 (A5): los valores cualitativos del caso de automatización
-   ("Complementario" mide 326 px a 40 px y la celda de la banda, 216 a 246) siguen en 24/28 SemiBold.
-   Se reconoce por .flow, que solo existe en ese caso. Se retira cuando pasen a la lista "qué cambió". */
-.page:has(.flow) .scorecard strong {
-  font-size: 24px;
-  line-height: 28px;
-  font-weight: 600;
-  letter-spacing: 0;
+  .scorecard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* B-M2: movimiento reducido */
@@ -1751,8 +1813,10 @@ th.num {
 
   .nav a { white-space: nowrap; }
 
-  /* KPI en 2 columnas salvo el caso de automatización (valores cualitativos, ver excepción) */
-  .page:not(:has(.flow)) .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* B-N6: los dos enlaces del pie se apilan */
+  .page > nav.casos-nav { flex-direction: column; }
+
+  .casos-nav a:last-child { text-align: left; }
 
   .scorecard,
   .card,
