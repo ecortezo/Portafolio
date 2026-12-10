@@ -870,7 +870,8 @@ tr:last-child td { border-bottom: 0; }
 
 .scorecard {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Columna mínima de 224 px: cifra más larga a 24 px (Complementario, 190) + relleno 32 + borde 2. Dos columnas como máximo. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(224px, calc((100% - var(--e-8)) / 2))), 1fr));
   gap: var(--e-8);
 }
 
@@ -906,6 +907,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .scorecard strong {
+  -webkit-hyphens: auto;
   hyphens: auto;
   overflow-wrap: break-word;
 }
