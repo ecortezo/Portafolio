@@ -1,6 +1,7 @@
 /*
   Hoja de estilos única del sitio.
-  Fuente: 20.01 v1.0.2 del BOS-CDS (secciones Color, Tipografía, Espaciado y grid, Logo, Iconografía).
+  Fuente: 20.01 v3.4.0 del BOS-CDS (Color, Color en datos, Tipografía, Espaciado y grid, Iconografía y Pantalla web);
+  la hoja nació de 20.01 v1.0.2 (fila 41, 2026-10-14).
   Etapa 1 de la revisión de diseño (2026-12-10): piso de 20.01 v3.2.0 (capas tonales, medida, cifras
   tabulares, texto claro sobre oscuro, tablas de datos) y propuestas B-M1, B-M2, B-N1, B-N3, B-N4, B-N7.
   Decisiones de la fase D3 (2026-10-14): sin logo ni nombre SCI (P1 a); estados sin colores
@@ -8,6 +9,7 @@
 
   Reglas de color (20.01, Color):
   - Modo claro (interiores): fondo Blanco Suave, texto Deep Navy y Slate, Cyan Técnico solo decorativo.
+  - Cyan en pantalla (regla web 6): 3 usos como máximo en reposo por vista; las viñetas de lista van en Deep Navy.
   - Modo oscuro (portada): fondo Deep Navy o Grafito, texto Blanco Suave, Cyan Técnico como acento.
   - Slate nunca sobre fondo oscuro. Cyan nunca como texto, enlace ni dato sobre fondo claro.
   - Sobre #E3E8EF, texto Deep Navy (16,00:1) o Slate (8,33:1), según la matriz de 20.01 v3.2.0.
@@ -15,16 +17,17 @@
   - Portada oscura: texto secundario #B9BCC1 (10,34:1 sobre Deep Navy; 7,80:1 sobre Grafito).
 
   Supuestos declarados (20.01 no los especifica):
-  - S-D3-1. Tamaños móviles: clamp() desde el valor de 20.01 hasta un mínimo proporcional.
+  - S-D3-1. Titulares: clamp() desde el mínimo de 390 px hasta el valor de la tabla, al que llegan en 640 px
+    (20.01 v3.4.0, Pantalla web, regla web 2; etapa 4, 2026-12-11).
   - S-D3-2. Radio de esquinas 4 px (unidad de la escala) y sin sombras. Nodos (puntos, números de paso) circulares.
   - S-D3-3. #E3E8EF (color auxiliar de 20.01) como plano, filete entre filas y pista de barras.
   - S-D3-4. Párrafo de entrada en IBM Plex Sans 18/28 Regular (tamaño de H4, peso de cuerpo).
   - S-D3-5. Etiquetas en mayúsculas: Inter SemiBold 12/16 con tracking ampliado de 0,08 em.
-  - S-D3-6. Margen lateral por punto de quiebre: 16 px bajo 640, 32 px hasta 1279 y 96 px desde 1280 (R7 propuesta).
+  - S-D3-6. Margen lateral por punto de quiebre: 16 px bajo 640, 32 px hasta 1279 y 96 px desde 1280 (20.01 v3.4.0, Pantalla web, regla web 7).
   - S-D3-7. Cifras en Inter (Satoshi no se usa en el sitio, VC4): KPI de caso 40/48 Bold; portada 24/28 SemiBold.
-  - S-D3-8. Medida en ch medida en el render: 54ch a 14 px y 52ch a 18 px (R3 propuesta).
+  - S-D3-8. Medida en ch medida en el render: 54ch a 14 px y 52ch a 18 px (20.01 v3.4.0, Pantalla web, regla web 3).
   - S-D3-9. Movimiento: 160 ms en estados, 480 ms en entradas, una curva de salida; solo color, fondo,
-    sombra interior, opacidad y transform; prefers-reduced-motion los anula (R1 propuesta).
+    sombra interior, opacidad y transform; prefers-reduced-motion los anula (20.01 v3.4.0, Pantalla web, regla web 1).
 */
 
 /* 1. Tokens ---------------------------------------------------------------- */
@@ -37,6 +40,7 @@
   --grafito: #1C283A; /* 20.01 v2.0.0 (F2-2); antes #0F1722 */
   --blanco-suave: #F5F7FA;
   --auxiliar: #E3E8EF;
+  --gris-datos: #8A97AD; /* 20.01, Color en datos: base de series de contexto */
 
   /* Tipografía */
   --fuente-titulos: "Inter", "Segoe UI", Arial, sans-serif;
@@ -95,7 +99,7 @@ h1, h2, h3, h4 {
 
 /* Display 64/72 ExtraBold, -1 % */
 .display {
-  font-size: clamp(40px, 7vw, 64px);
+  font-size: clamp(40px, 10vw, 64px);
   line-height: 1.125;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -103,7 +107,7 @@ h1, h2, h3, h4 {
 
 /* H1 56/64 Bold, -1 % */
 h1 {
-  font-size: clamp(36px, 6vw, 56px);
+  font-size: clamp(36px, 8.75vw, 56px);
   line-height: 1.143;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -111,7 +115,7 @@ h1 {
 
 /* H2 32/40 SemiBold, -0,5 % */
 h2 {
-  font-size: clamp(26px, 4vw, 32px);
+  font-size: clamp(26px, 5vw, 32px);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -121,7 +125,7 @@ h2 {
 h3,
 .h3 {
   font-family: var(--fuente-titulos);
-  font-size: clamp(20px, 3vw, 24px);
+  font-size: clamp(20px, 3.75vw, 24px);
   line-height: 1.333;
   font-weight: 500;
   letter-spacing: 0;
@@ -324,7 +328,7 @@ img { max-width: 100%; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--cyan-tecnico);
+  background: var(--deep-navy); /* regla web 6: nodo Deep Navy en claro; antes cyan (hasta 11 usos por pantalla) */
 }
 
 /* Eyebrow con filete decorativo en Cyan */
@@ -510,7 +514,7 @@ tr:last-child td { border-bottom: 0; }
 .pg-home .hero h1 {
   margin-top: var(--e-16);
   max-width: 820px;
-  font-size: clamp(40px, 7vw, 64px);
+  font-size: clamp(40px, 10vw, 64px);
   line-height: 1.125;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -620,7 +624,7 @@ tr:last-child td { border-bottom: 0; }
 .lead-title {
   margin: var(--e-8) 0;
   font-family: var(--fuente-titulos);
-  font-size: clamp(20px, 3vw, 24px);
+  font-size: clamp(20px, 3.75vw, 24px);
   line-height: 1.333;
   font-weight: 500;
 }
@@ -976,7 +980,7 @@ tr:last-child td { border-bottom: 0; }
 
 .card h2,
 .artifact h2 {
-  font-size: clamp(20px, 3vw, 24px);
+  font-size: clamp(20px, 3.75vw, 24px);
   line-height: 1.333;
   font-weight: 500;
   letter-spacing: 0;
@@ -1649,7 +1653,7 @@ th.num {
 
 .recurso h2 {
   margin: var(--e-8) 0 var(--e-8);
-  font-size: clamp(20px, 3vw, 24px);
+  font-size: clamp(20px, 3.75vw, 24px);
   line-height: 1.333;
   font-weight: 500;
   letter-spacing: 0;
@@ -1937,4 +1941,145 @@ th.num {
   }
 
   .recurso { padding: var(--e-16); }
+}
+
+/* Etapa 4 (2026-12-11): minigráficos B-I4 y B-I5 (20.01 v3.4.0, Color en datos y Regla de tres modos, claro con bloque oscuro).
+   Barras estáticas desde cero, cada gráfico en su propia escala: la barra mayor ocupa la pista entera menos la reserva del valor.
+   Base en gris de datos, acento Deep Navy; el gris no alcanza 3:1 y por eso cada barra lleva rótulo directo en Deep Navy. */
+.minigrafico {
+  --reserva-valor: 104px; /* ancho del rótulo de valor más largo ("31% del valor") más 8 px */
+  margin: 0;
+  display: grid;
+  gap: var(--e-8);
+}
+
+.minigrafico figcaption {
+  font-family: var(--fuente-titulos);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--deep-navy);
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--e-8);
+  align-items: center;
+}
+
+.barra-rotulo {
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.barra-pista {
+  display: flex;
+  align-items: center;
+  gap: var(--e-8);
+  min-height: 20px;
+}
+
+.barra-relleno {
+  flex: none;
+  width: calc((100% - var(--reserva-valor)) * var(--v));
+  height: 16px;
+  background: var(--gris-datos);
+}
+
+.barra-mensaje .barra-relleno { background: var(--deep-navy); }
+
+.barra-valor {
+  font-family: var(--fuente-titulos);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--deep-navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nota-fuente {
+  max-width: 62ch;
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.page p.nota-fuente { margin-top: 0; color: var(--slate); }
+
+/* B-I4: en la tarjeta de caso, el minigráfico reemplaza la cifra que grafica */
+.case-card .minigrafico { padding: var(--e-16) 0 0; }
+.case-metrics:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* B-I5: bloque Deep Navy con la cifra protagonista (KPI destacado 48/56 Bold) y plano con los dos minigráficos y la banda de 2 cifras */
+.resultado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gutter);
+}
+
+.protagonista {
+  display: grid;
+  align-content: start;
+  gap: var(--e-8);
+  padding: var(--e-24);
+  background: var(--deep-navy);
+  color: var(--blanco-suave);
+  border-radius: var(--radio);
+}
+
+.protagonista::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--cyan-tecnico);
+}
+
+.protagonista span {
+  color: var(--secundario-oscuro);
+  font-family: var(--fuente-titulos);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.protagonista strong {
+  font-family: var(--fuente-titulos);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resultado-datos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-24) var(--e-32);
+  padding: var(--e-24);
+  background: var(--auxiliar);
+  border-radius: var(--radio);
+}
+
+/* Sin plano dentro del plano: la banda de 2 cifras es texto sobre el plano */
+.resultado-datos .scorecard { padding: 0; background: none; border-radius: 0; }
+
+@media (min-width: 768px) {
+  .resultado-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resultado-datos .scorecard,
+  .resultado-datos .nota-fuente { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  .resultado { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .resultado-datos { grid-column: span 2; }
+}
+
+/* La banda de 2 cifras no pasa a 4 columnas desde 1280 */
+@media (min-width: 1280px) {
+  .resultado-datos .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
