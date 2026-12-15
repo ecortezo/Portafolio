@@ -1149,7 +1149,7 @@ tr:last-child td { border-bottom: 0; }
 
 .visual-top {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e-8);
 }
 
@@ -1163,7 +1163,7 @@ tr:last-child td { border-bottom: 0; }
 .mini-box {
   min-height: 96px;
   display: grid;
-  align-content: space-between;
+  align-content: start;
   gap: var(--e-8);
 }
 
@@ -1179,76 +1179,10 @@ tr:last-child td { border-bottom: 0; }
   text-transform: uppercase;
 }
 
-.bars {
-  display: grid;
-  gap: var(--e-8);
-}
-
-.bar-row {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: var(--e-8);
-  align-items: center;
-  color: var(--slate);
-  font-size: 12px;
-  line-height: 16px;
-}
-
 .mini-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e-8);
-}
-
-/* Serie ilustrativa: barras en Deep Navy y Slate, sin Cyan (dato sobre fondo claro) */
-.spark {
-  height: 48px;
-  background: linear-gradient(90deg,
-    transparent 0 8%, var(--slate) 8% 10%,
-    transparent 10% 26%, var(--slate) 26% 30%,
-    transparent 30% 52%, var(--deep-navy) 52% 58%,
-    transparent 58% 72%, var(--deep-navy) 72% 80%,
-    transparent 80%);
-  border-bottom: 1px solid var(--auxiliar);
-}
-
-/* Alertas: críticas en Deep Navy, el resto en Slate */
-.spark.alertas {
-  background: linear-gradient(90deg,
-    transparent 0 12%, var(--deep-navy) 12% 15%,
-    transparent 15% 34%, var(--slate) 34% 40%,
-    transparent 40% 58%, var(--deep-navy) 58% 61%,
-    transparent 61% 76%, var(--slate) 76% 86%,
-    transparent 86%);
-}
-
-.donut {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  margin-left: auto;
-  border-radius: 50%;
-  background: conic-gradient(var(--deep-navy) 0 38%, var(--slate) 38% 88%, var(--auxiliar) 88% 100%);
-}
-
-.donut::after {
-  content: "";
-  position: absolute;
-  inset: 16px;
-  border-radius: 50%;
-  background: var(--blanco-suave);
-}
-
-.visual-bottom {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--e-8);
-}
-
-.legend-note {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
 }
 
 .page .caption,
@@ -1793,8 +1727,7 @@ th.num {
   .mock-dashboard,
   .flow,
   .visual-top,
-  .mini-grid,
-  .visual-bottom { grid-template-columns: 1fr; }
+  .mini-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 639px) {
@@ -1963,7 +1896,7 @@ th.num {
 
 .barra {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: var(--ancho-rotulo, 48px) minmax(0, 1fr);
   gap: var(--e-8);
   align-items: center;
 }
@@ -2083,3 +2016,141 @@ th.num {
 @media (min-width: 1280px) {
   .resultado-datos .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Caso Power BI (2026-12-15): cuatro gráficos ilustrativos sobre el componente de minigráfico de la etapa 4 (20.01 v3.5.0, Color en datos).
+   Base en gris de datos y acento Deep Navy en lo que sostiene el título; rótulo directo en Deep Navy porque el gris no alcanza 3:1;
+   barras desde cero, cada gráfico en su propia escala; la línea de tendencia declara su eje en la nota. Referencias (promedio, mínimo) según la regla 5. */
+.mg-canal { --ancho-rotulo: 80px; --reserva-valor: 48px; }
+.mg-margen { --ancho-rotulo: 56px; --reserva-valor: 48px; }
+.mg-cobertura { --ancho-rotulo: 80px; --reserva-valor: 64px; }
+
+.mg-barras {
+  --inicio-escala: calc(var(--ancho-rotulo, 48px) + var(--e-8));
+  --largo-escala: calc(100% - var(--inicio-escala) - var(--reserva-valor));
+  position: relative;
+  display: grid;
+  gap: var(--e-8);
+}
+
+/* Promedio: línea fina punteada en Slate a la altura de su valor en la escala */
+.mg-margen .mg-barras::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--e-4));
+  bottom: calc(-1 * var(--e-4));
+  left: calc(var(--inicio-escala) + var(--largo-escala) * var(--ref));
+  border-left: 1px dashed var(--slate);
+}
+
+/* Mínimo de cobertura: marca corta punteada Slate arriba de las barras, en el borde de la zona (el relleno claro no es la única señal).
+   No baja entre las filas para no cruzar los rótulos de valor en pantallas angostas. */
+.mg-cobertura .mg-barras::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: var(--e-16);
+  left: calc(var(--inicio-escala) + var(--largo-escala) * var(--umbral));
+  border-left: 1px dashed var(--slate);
+}
+
+/* Mínimo de cobertura: zona en relleno claro detrás de las barras, de cero al umbral */
+.mg-cobertura .mg-barras {
+  padding: var(--e-24) 0 var(--e-4);
+  background: linear-gradient(90deg,
+    transparent 0 var(--inicio-escala),
+    var(--auxiliar) var(--inicio-escala) calc(var(--inicio-escala) + var(--largo-escala) * var(--umbral)),
+    transparent 0);
+}
+
+.mg-nota {
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.page p.mg-nota { margin: 0; }
+
+.mg-leyenda {
+  display: flex;
+  align-items: center;
+  gap: var(--e-8);
+}
+
+.mg-leyenda::before {
+  content: "";
+  flex: none;
+  width: 16px;
+}
+
+.mg-margen .mg-leyenda::before { border-top: 1px dashed var(--slate); }
+.mg-cobertura .mg-leyenda::before { height: 12px; background: var(--auxiliar); border-right: 1px dashed var(--slate); }
+
+/* Tendencia: línea mensual, tiempo de izquierda a derecha. La serie es el mensaje y va en Deep Navy con el grosor de 2 px;
+   el gris de datos no se usa como línea fina (20.01, Color en datos). Base: puntos sin marcador y valores en Slate;
+   acento: el último mes, con marcador y valor en Deep Navy SemiBold. El eje no parte de cero y la nota lo declara. */
+.mg-linea {
+  position: relative;
+  height: 80px;
+  margin: var(--e-24) 0 0;
+}
+
+.mg-linea svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mg-linea polyline {
+  fill: none;
+  stroke: var(--deep-navy);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.punto {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  bottom: calc(var(--y) * 100% + var(--e-8));
+  transform: translateX(-50%);
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.punto-mensaje {
+  color: var(--deep-navy);
+  font-family: var(--fuente-titulos);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.punto-mensaje::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--e-8) - 4px);
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--deep-navy);
+}
+
+.mg-meses {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: var(--e-8);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--gris-datos);
+  color: var(--slate);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.visual-board > .nota-fuente { padding: var(--e-4) var(--e-8); }

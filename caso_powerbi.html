@@ -35,49 +35,69 @@
         <h1>Dashboard ejecutivo en Power BI para ventas e inventario</h1>
         <p>Dashboard orientado a gerencia comercial y operaciones para concentrar indicadores clave, alertas y tendencias en una sola vista de decisión.</p>
       </div>
-      <div class="visual-board" aria-label="Composición visual del dashboard">
+      <div class="visual-board" aria-label="Vista ilustrativa del dashboard con datos de ejemplo">
         <div class="visual-top">
           <div class="visual-panel">
             <span class="visual-label">Ventas por canal</span>
-            <div class="bars">
-              <div class="bar-row"><span>Mayorista</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div></div>
-              <div class="bar-row"><span>Minorista</span><div class="bar-track"><div class="bar-fill" style="width:67%"></div></div></div>
-              <div class="bar-row"><span>Institucional</span><div class="bar-track"><div class="bar-fill" style="width:49%"></div></div></div>
-              <div class="bar-row"><span>Digital</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div></div>
-            </div>
+            <figure class="minigrafico mg-canal">
+              <figcaption>Mayorista aporta 37% de la venta</figcaption>
+              <div class="mg-barras">
+                <div class="barra barra-mensaje"><span class="barra-rotulo">Mayorista</span><span class="barra-pista"><span class="barra-relleno" style="--v: 1"></span><span class="barra-valor">37%</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Minorista</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.784"></span><span class="barra-valor">29%</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Institucional</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.595"></span><span class="barra-valor">22%</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Digital</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.324"></span><span class="barra-valor">12%</span></span></div>
+              </div>
+              <p class="mg-nota">Participación en la venta del semestre, en %</p>
+            </figure>
           </div>
           <div class="visual-panel">
-            <span class="visual-label">Mix y rentabilidad</span>
-            <div class="donut" aria-hidden="true"></div>
-            <p class="caption">Lectura rápida del peso relativo por línea y su aporte al margen.</p>
+            <span class="visual-label">Margen por línea</span>
+            <figure class="minigrafico mg-margen" style="--ref: 0.688">
+              <figcaption>La línea D deja 7% de margen frente a 22% de promedio</figcaption>
+              <div class="mg-barras">
+                <div class="barra"><span class="barra-rotulo">Línea A</span><span class="barra-pista"><span class="barra-relleno" style="--v: 1"></span><span class="barra-valor">32%</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Línea B</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.844"></span><span class="barra-valor">27%</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Línea C</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.688"></span><span class="barra-valor">22%</span></span></div>
+                <div class="barra barra-mensaje"><span class="barra-rotulo">Línea D</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.219"></span><span class="barra-valor">7%</span></span></div>
+              </div>
+              <p class="mg-nota mg-leyenda">Promedio de las cuatro líneas: 22%</p>
+            </figure>
           </div>
         </div>
         <div class="mini-grid">
           <div class="mini-box">
             <span class="visual-label">Tendencia mensual</span>
-            <div class="spark" aria-hidden="true"></div>
-            <div class="caption">Seguimiento de evolución comercial y puntos de quiebre.</div>
+            <figure class="minigrafico">
+              <figcaption>La venta de diciembre sube 12% sobre noviembre</figcaption>
+              <div class="mg-linea" role="img" aria-label="La venta de diciembre sube 12% sobre noviembre: julio 4,1; agosto 3,8; septiembre 4,0; octubre 4,3; noviembre 4,2 y diciembre 4,7 Bs. millones.">
+                <svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="50,53.8 150,76.9 250,61.5 350,38.5 450,46.2 550,7.7" /></svg>
+                <span class="punto" style="--x: 0.083; --y: 0.462">4,1</span>
+                <span class="punto" style="--x: 0.250; --y: 0.231">3,8</span>
+                <span class="punto" style="--x: 0.417; --y: 0.385">4,0</span>
+                <span class="punto" style="--x: 0.583; --y: 0.615">4,3</span>
+                <span class="punto" style="--x: 0.750; --y: 0.538">4,2</span>
+                <span class="punto punto-mensaje" style="--x: 0.917; --y: 0.923">4,7</span>
+              </div>
+              <div class="mg-meses" aria-hidden="true"><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+              <p class="mg-nota">Venta mensual, en Bs. millones; el eje vertical empieza en 3,5</p>
+            </figure>
           </div>
           <div class="mini-box">
             <span class="visual-label">Cobertura y quiebres</span>
-            <div class="spark alertas" aria-hidden="true"></div>
-            <div class="caption">Identificación visual de alertas críticas para reposición y exceso.</div>
+            <figure class="minigrafico mg-cobertura" style="--umbral: 0.357">
+              <figcaption>Dos categorías están bajo el mínimo de 15 días y la E ya quebró</figcaption>
+              <div class="mg-barras">
+                <div class="barra barra-mensaje"><span class="barra-rotulo">Categoría E</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0"></span><span class="barra-valor">Quiebre</span></span></div>
+                <div class="barra barra-mensaje"><span class="barra-rotulo">Categoría D</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.214"></span><span class="barra-valor">9 días</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Categoría C</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.452"></span><span class="barra-valor">19 días</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Categoría B</span><span class="barra-pista"><span class="barra-relleno" style="--v: 0.667"></span><span class="barra-valor">28 días</span></span></div>
+                <div class="barra"><span class="barra-rotulo">Categoría A</span><span class="barra-pista"><span class="barra-relleno" style="--v: 1"></span><span class="barra-valor">42 días</span></span></div>
+              </div>
+              <p class="mg-nota mg-leyenda">Zona sombreada: bajo el mínimo de 15 días de cobertura</p>
+            </figure>
           </div>
         </div>
-        <div class="visual-bottom">
-          <div class="visual-panel">
-            <span class="visual-label">Vista ejecutiva</span>
-            <div class="legend-note">Un dashboard que permite entender qué vende, qué margina y qué tensiona inventario en pocos minutos.</div>
-          </div>
-          <div class="visual-panel">
-            <span class="visual-label">Uso gerencial</span>
-            <div class="legend-note">Ideal para comités comerciales, seguimiento de operaciones y revisión de excepciones.</div>
-          </div>
-          <div class="visual-panel">
-            <span class="visual-label">Salida esperada</span>
-            <div class="legend-note">Menos lectura de archivos sueltos. Más decisión sobre un solo frente visual.</div>
-          </div>
-        </div>
+        <p class="nota-fuente">Fuente: datos de ejemplo para ilustrar el dashboard del video; no corresponden a una empresa ni a un periodo real, por eso no llevan fecha de corte.</p>
       </div>
     </header>
 
@@ -100,10 +120,10 @@
           <tr><th>Vista</th><th>Pregunta</th><th>Decisión</th></tr>
         </thead>
         <tbody>
-          <tr><td data-label="Vista">Ventas por categoría</td><td data-label="Pregunta">¿Qué líneas sostienen el negocio?</td><td data-label="Decisión">Priorizar surtido y foco comercial</td></tr>
-          <tr><td data-label="Vista">Margen por producto</td><td data-label="Pregunta">¿Dónde se fuga rentabilidad?</td><td data-label="Decisión">Ajustar precios o compras</td></tr>
-          <tr><td data-label="Vista">Quiebres y cobertura</td><td data-label="Pregunta">¿Qué falta reponer?</td><td data-label="Decisión">Disparar compra o alerta</td></tr>
+          <tr><td data-label="Vista">Ventas por canal</td><td data-label="Pregunta">¿Qué canales sostienen la venta?</td><td data-label="Decisión">Priorizar surtido y foco comercial por canal</td></tr>
+          <tr><td data-label="Vista">Margen por línea</td><td data-label="Pregunta">¿Dónde se fuga rentabilidad?</td><td data-label="Decisión">Ajustar precios o compras</td></tr>
           <tr><td data-label="Vista">Tendencia mensual</td><td data-label="Pregunta">¿Qué cambia respecto al mes anterior?</td><td data-label="Decisión">Reaccionar con tiempo</td></tr>
+          <tr><td data-label="Vista">Cobertura y quiebres</td><td data-label="Pregunta">¿Qué falta reponer?</td><td data-label="Decisión">Disparar compra o alerta</td></tr>
         </tbody>
       </table>
       </div>
